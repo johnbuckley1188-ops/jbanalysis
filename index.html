@@ -1679,10 +1679,10 @@ function updateMatchBanner(){
     const col=(teams.length>=2?(teams.indexOf(t)===_homeIdx(teams)?_homeColor():_oppColor()):null)||teamColors[t]||T_COLORS[idx];
     const s=calcScore(rows,t);
     const twoPtHtml=(currentSport==='football')?
-      `<div class="mb-gp-item"><div class="mb-gp-lbl">2-PTRS</div><div class="mb-gp-val">${s.twoPt}</div></div>`:'';
+      `<div class="mb-gp-item"><div class="mb-gp-lbl">2-POINTERS</div><div class="mb-gp-val">${s.twoPt}</div></div>`:'';
     const gpHtml=`<div class="mb-gp">
       <div class="mb-gp-item"><div class="mb-gp-lbl">GOALS</div><div class="mb-gp-val">${s.G}</div></div>
-      <div class="mb-gp-item"><div class="mb-gp-lbl">POINTS</div><div class="mb-gp-val">${s.pts}</div></div>
+      <div class="mb-gp-item"><div class="mb-gp-lbl">POINTS</div><div class="mb-gp-val">${s.P}</div></div>
       ${twoPtHtml}
     </div>`;
     if(side==='right'){
@@ -1987,7 +1987,7 @@ function renderMomentum(){
   // Only applied when events carry half tags (XML files); CSV falls back to raw times.
   const h1Tagged=evs.filter(e=>e.half===1);
   const h2Tagged=evs.filter(e=>e.half===2);
-  let halfT;
+  let halfT,qBounds=null;
   if(HALVES[0]==='q1'&&evs.some(e=>e.q)){
     // 4 quarters: shift each quarter so they sit back to back; HT line after Q2
     let off=0;const starts=[];
@@ -2001,6 +2001,7 @@ function renderMomentum(){
     evs.filter(e=>!e.q).forEach(e=>{e.t=Math.min(e.t,off);});
     evs.sort((a,b)=>a.t-b.t);
     halfT=starts[2]-1;
+    qBounds=[starts[1]-1,starts[2]-1,starts[3]-1];
   }else if(h1Tagged.length>0||h2Tagged.length>0){
     const h1Min=h1Tagged.length?Math.min(...h1Tagged.map(e=>e.t)):evs[0].t;
     const h1MaxRaw=h1Tagged.length?Math.max(...h1Tagged.map(e=>e.t)):h1Min;
@@ -2020,7 +2021,12 @@ function renderMomentum(){
   const maxT=Math.max(60,...evs.map(e=>e.t));
   const maxM=Math.ceil(maxT/60);
   // Cache for TIME STATS tab
-  _momData={evs,maxT,halfT,maxM,c0,c1};
+  _momData={evs,maxT,halfT,maxM,c0,c1,qBounds};
+  const _periods=qBounds?[
+    {id:'mom-q1',lbl:'1ST QUARTER',lo:0,hi:qBounds[0]},{id:'mom-q2',lbl:'2ND QUARTER',lo:qBounds[0],hi:qBounds[1]},
+    {id:'mom-q3',lbl:'3RD QUARTER',lo:qBounds[1],hi:qBounds[2]},{id:'mom-q4',lbl:'4TH QUARTER',lo:qBounds[2],hi:maxT}]
+    :[{id:'mom-c1',lbl:'FIRST HALF',lo:0,hi:halfT},{id:'mom-c2',lbl:'SECOND HALF',lo:halfT,hi:maxT}];
+  const _fullMarks=qBounds?[{t:qBounds[0],label:'Q2'},{t:qBounds[1],label:'HT'},{t:qBounds[2],label:'Q4'}]:halfT;
   function pScore(tLo,tHi){
     const g=[0,0],p=[0,0],w=[0,0],fc=[0,0];
     evs.forEach(e=>{
@@ -2058,10 +2064,8 @@ function renderMomentum(){
     </div>
   </div>
   <div style="flex:1;overflow-y:auto;min-height:0;padding:0 14px 10px">
-    ${sHdr('FIRST HALF',0,halfT)}
-    <canvas id="mom-c1" style="width:100%;display:block;margin-bottom:18px"></canvas>
-    ${sHdr('SECOND HALF',halfT,maxT)}
-    <canvas id="mom-c2" style="width:100%;display:block;margin-bottom:18px"></canvas>
+    ${_periods.map(pd=>`${sHdr(pd.lbl,pd.lo,pd.hi)}
+    <canvas id="${pd.id}" style="width:100%;display:block;margin-bottom:18px"></canvas>`).join('')}
     ${sHdr('FULL GAME',0,maxT)}
     <canvas id="mom-cf" style="width:100%;display:block;margin-bottom:4px"></canvas>
   </div>
@@ -2082,14 +2086,13 @@ function renderMomentum(){
     drawMomentumChart(c,evs.filter(e=>e.t>=tLo&&e.t<=tHi),buildLine(tLo,tHi),c0,c1,tLo,tHi,ht,momentumMarkerStyle);
   }
   const doDraw=()=>{
-    drawSection('mom-c1',0,halfT);
-    drawSection('mom-c2',halfT,maxT);
-    drawSection('mom-cf',0,maxT,halfT);
+    _periods.forEach(pd=>drawSection(pd.id,pd.lo,pd.hi));
+    drawSection('mom-cf',0,maxT,_fullMarks);
   };
   setTimeout(doDraw,80);
   window.addEventListener('resize',()=>{
     clearTimeout(window._momResizeT);
-    window._momResizeT=setTimeout(()=>{drawSection('mom-c1',0,halfT);drawSection('mom-c2',halfT,maxT);drawSection('mom-cf',0,maxT,halfT);},120);
+    window._momResizeT=setTimeout(doDraw,120);
   },{once:false});
 }
 /* ── TIME STATS (standalone time-filter + stats breakdown panel) ───────── */
@@ -2227,15 +2230,18 @@ function drawMomentumChart(canvas,events,scoreLine,c0,c1,tMin,tMax,halfT,markerS
   ctx.strokeStyle='rgba(100,130,200,.06)';
   const firstTick=Math.ceil(tMin/tStep)*tStep;
   for(let t=firstTick;t<tMax;t+=tStep){const x=xMap(t);ctx.beginPath();ctx.moveTo(x,mt);ctx.lineTo(x,mt+ch);ctx.stroke();}
-  // Halftime marker (full game chart only)
-  if(halfT!=null&&halfT>tMin&&halfT<tMax){
-    const xHalf=xMap(halfT);
+  // Half-time / quarter markers (full game chart only)
+  const _marks=Array.isArray(halfT)?halfT:(halfT!=null?[{t:halfT,label:'HT'}]:[]);
+  _marks.forEach(m=>{
+    if(!(m.t>tMin&&m.t<tMax))return;
+    const xHalf=xMap(m.t);
     ctx.strokeStyle='rgba(212,168,32,.3)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
     ctx.beginPath();ctx.moveTo(xHalf,mt);ctx.lineTo(xHalf,mt+ch);ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle='rgba(212,168,32,.7)';ctx.font=`bold 9px 'Barlow Condensed'`;ctx.textAlign='center';
-    ctx.fillText('HT',xHalf,mt+ch+22);
-  }
+    ctx.fillStyle='rgba(212,168,32,.85)';ctx.font=`bold 10px 'Barlow Condensed'`;
+    if(_marks.length>1){ctx.textAlign='left';ctx.fillText(m.label,xHalf+4,mt+11);}
+    else{ctx.textAlign='center';ctx.fillText(m.label,xHalf,mt+ch+22);}
+  });
   // Zero line
   ctx.strokeStyle=themeVal('rgba(255,255,255,.2)','rgba(0,0,0,.18)');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ml,y0);ctx.lineTo(ml+cw,y0);ctx.stroke();
   // Y-axis labels
