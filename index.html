@@ -1007,10 +1007,16 @@ function _homeIdx(list){
   if(list.length<2)return 0;
   if(list[0]==='Opposition')return 1;
   if(list[1]==='Opposition')return 0;
-  if(_savedColors.homeName){const i=list.indexOf(_savedColors.homeName);if(i>=0)return i;}
   const hint=(TEAM_CONFIG.name.split(/\s+/)[0]||'').toLowerCase();
   if(hint){const i=list.findIndex(t=>(t||'').toLowerCase().includes(hint));if(i>=0)return i;}
+  if(_savedColors.homeName){const i=list.indexOf(_savedColors.homeName);if(i>=0)return i;}
   return 0;
+}
+// Put this club's team first (left-hand side everywhere)
+function _jbHomeFirst(list){
+  if(!list||list.length<2)return list;
+  const h=_homeIdx(list);
+  return h>0?[list[h],...list.filter((_,i)=>i!==h)]:list;
 }
 // In light mode, darken any team colour too pale to read on white (e.g. grey/silver, gold).
 function _readableOnWhite(hex){
@@ -1792,7 +1798,7 @@ function deleteStoredFile(name){
   selectedGames=new Set([...selectedGames].filter(i=>i<games.length));
   if(!games.length){teams=[];teamColors={};currentViewTeam=0;document.getElementById('sb-teams-section').style.display='none';}
   else if(!teams.length||!teams[0]){
-    for(const g of games){const t=detectTeams(g.rows);if(t.length>=2){teams=t;applyTeamColors();break;}}
+    for(const g of games){const t=detectTeams(g.rows);if(t.length>=2){teams=_jbHomeFirst(t);applyTeamColors();break;}}
   }
   updateStoredFilesList(games);
   applySelectionAndRender();
@@ -1846,7 +1852,7 @@ function applySelectionAndRender(){
     oppositionTeamNames=[];
     const newTeams=detectTeams(activeRows);
     if(newTeams.length>=2){
-      teams=newTeams;
+      teams=_jbHomeFirst(newTeams);
       applyTeamColors();
       currentViewTeam=0;
       document.getElementById('sb-teams-section').style.display='';
@@ -3592,7 +3598,7 @@ async function _loadGamesFromDB(coll){
       });
       for(const g of games){
         const t=detectTeams(g.rows);
-        if(t.length>=2){teams=t;applyTeamColors();break;}
+        if(t.length>=2){teams=_jbHomeFirst(t);applyTeamColors();break;}
       }
       updateStoredFilesList(games);
       applySelectionAndRender();
