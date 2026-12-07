@@ -923,7 +923,7 @@ const IMG_HFADED='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABRAAAAW8CAYAAABS
 const TEAMS=[
   {configKey:'leixlip_config',          name:'Leixlip Hurling',  sport:'hurling',  primaryColor:'#5B8DEF', primaryColorRgb:'91,141,239'},
   {configKey:'leixlip_football_config', name:'Leixlip Football', sport:'football', primaryColor:'#22C55E', primaryColorRgb:'34,197,94'},
-  {configKey:'naomh_olaf_config',       name:'Naomh Olaf',       sport:'football', primaryColor:'#38BDF8', primaryColorRgb:'56,189,248'},
+  {configKey:'naomh_olaf_config',       name:'Naomh Olaf',       sport:'football', primaryColor:'#38BDF8', primaryColorRgb:'56,189,248', match:['naomh','olaf']},
   {configKey:'kildare_football_config', name:'Kildare Football', sport:'football', primaryColor:'#10B981', primaryColorRgb:'16,185,129'},
 ];
 // Tabs a team can switch on for players. Coaches always see every tab.
@@ -1007,8 +1007,9 @@ function _homeIdx(list){
   if(list.length<2)return 0;
   if(list[0]==='Opposition')return 1;
   if(list[1]==='Opposition')return 0;
-  const hint=(TEAM_CONFIG.name.split(/\s+/)[0]||'').toLowerCase();
-  if(hint){const i=list.findIndex(t=>(t||'').toLowerCase().includes(hint));if(i>=0)return i;}
+  // words that identify this club in the coded team names (default: first word of the club name)
+  const hints=(TEAM_CONFIG.match&&TEAM_CONFIG.match.length?TEAM_CONFIG.match:[(TEAM_CONFIG.name.split(/\s+/)[0]||'')]).map(h=>h.toLowerCase()).filter(Boolean);
+  for(const hint of hints){const i=list.findIndex(t=>(t||'').toLowerCase().includes(hint));if(i>=0)return i;}
   if(_savedColors.homeName){const i=list.indexOf(_savedColors.homeName);if(i>=0)return i;}
   return 0;
 }
