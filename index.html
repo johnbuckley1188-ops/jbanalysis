@@ -626,11 +626,20 @@ html[data-theme="light"] .mobile-nav{background:#FFFFFF;border-top-color:rgba(0,
 .ac-check{display:flex;align-items:center;gap:8px;border:1px solid #e3e7ee;border-radius:10px;padding:9px 11px;font-size:13px;cursor:pointer}
 .ac-check input{accent-color:#13254D;width:16px;height:16px}
 #panel-users{background:#F3F5F9!important}
+.ac-share-on{border-color:#9fd8b5;box-shadow:0 0 0 3px rgba(34,197,94,.08)}
 #toast-lx{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:2000;background:#13254D;color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast-lx.show{opacity:1;transform:translate(-50%,0)}
 #toast-lx.err{background:#B42318}
 @media(max-width:768px){#toast-lx{bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(max-width:768px){.ac-tbl.ac-grid{font-size:12px}.ac-actions .ac-btn{margin:2px 0 2px 4px}}
+</style>
+<style>
+.auth-title{font-family:'Inter',sans-serif;font-weight:600;font-size:15px;color:#fff;margin:0 0 14px}
+.auth-links{display:flex;justify-content:space-between;gap:10px;margin:12px 2px 0}
+.auth-links a{font-family:'Inter',sans-serif;font-size:12.5px;color:rgba(255,255,255,.7);text-decoration:none;padding:4px 0}
+.auth-links a:hover{color:#fff;text-decoration:underline}
+.auth-msg{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.5;color:#BFF0D1;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.auth-btn:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -645,12 +654,28 @@ html[data-theme="light"] .mobile-nav{background:#FFFFFF;border-top-color:rgba(0,
   <div id="ao-login" class="auth-card" style="display:none">
     <div class="auth-logo" style="font-size:22px;margin-bottom:6px" id="ao-logo-login">LEIXLIP HURLING</div>
     <div class="auth-sport" style="margin-bottom:24px">GAA ANALYTICS</div>
+    <div class="auth-title" id="lx-title">Sign in</div>
     <label class="auth-lbl">Email</label>
-    <input id="lx-email" class="auth-inp" type="email" autocomplete="email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')document.getElementById('lx-pw').focus()">
-    <label class="auth-lbl">Password</label>
-    <input id="lx-pw" class="auth-inp" type="password" autocomplete="current-password" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()">
+    <input id="lx-email" class="auth-inp" type="email" autocomplete="email" placeholder="your@email.com" onkeydown="if(event.key==='Enter'){const p=document.getElementById('lx-pw');if(p.offsetParent)p.focus();else lxPrimary();}">
+    <div id="lx-pw-wrap">
+      <label class="auth-lbl">Password</label>
+      <input id="lx-pw" class="auth-inp" type="password" autocomplete="current-password" placeholder="Your password" onkeydown="if(event.key==='Enter'){const p=document.getElementById('lx-pw2');if(p.offsetParent)p.focus();else lxPrimary();}">
+    </div>
+    <div id="lx-pw2-wrap" style="display:none">
+      <label class="auth-lbl">Confirm password</label>
+      <input id="lx-pw2" class="auth-inp" type="password" autocomplete="new-password" placeholder="Type it again" onkeydown="if(event.key==='Enter')lxPrimary()">
+    </div>
     <div id="lx-err" style="color:#E07070;font-size:12px;min-height:18px;margin-bottom:6px;font-family:'Barlow',sans-serif"></div>
-    <button class="auth-btn" onclick="doLogin()">SIGN IN</button>
+    <div id="lx-msg" class="auth-msg" style="display:none"></div>
+    <button class="auth-btn" id="lx-primary" onclick="lxPrimary()">SIGN IN</button>
+    <div class="auth-links" id="lx-links-signin">
+      <a href="#" onclick="lxMode('forgot');return false">Forgot password?</a>
+      <a href="#" onclick="lxMode('create');return false">Create account</a>
+    </div>
+    <div class="auth-links" id="lx-links-back" style="display:none;justify-content:center">
+      <a href="#" onclick="lxMode('signin');return false">← Back to sign in</a>
+    </div>
+    <div id="lx-google-wrap">
     <div style="display:flex;align-items:center;gap:10px;margin:14px 0 10px">
       <div style="flex:1;height:1px;background:rgba(255,255,255,.12)"></div>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.35)">OR</span>
@@ -660,6 +685,7 @@ html[data-theme="light"] .mobile-nav{background:#FFFFFF;border-top-color:rgba(0,
       <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       SIGN IN WITH GOOGLE
     </button>
+    </div>
   </div>
 </div>
 
@@ -942,6 +968,7 @@ function _persistColors(){
   try{localStorage.setItem(_TC_KEY,JSON.stringify(_savedColors));}catch(e){}
   if(window._aoIsAdmin&&typeof FIRESTORE!=='undefined'&&FIRESTORE){
     FIRESTORE.doc(`${TEAM_CONFIG.configKey}/display`).set({teamColors:{home:_savedColors.home||null,opp:_savedColors.opp||null}},{merge:true}).catch(()=>{});
+    if(typeof JB_SHARE!=='undefined'&&JB_SHARE)_jbWriteShareMeta(JB_SHARE.token).catch(()=>{});
   }
 }
 async function _loadColorsFromCloud(){
@@ -1588,7 +1615,7 @@ function updateSidebarTeams(rows){
 function getTabLabel(){
   if(currentTab==='teamstats')return`<div class="mb-page-title">TEAM STATS</div>`;
   const t=(teams&&teams[currentViewTeam])||'';
-  const suffix={home:'HOME',puckouts:KO()+'S',shooting:'SHOOTING',turnovers:'TURNOVERS',momentum:'MOMENTUM',momstats:'TIME STATS'}[currentTab]||currentTab.toUpperCase();
+  const suffix={users:'ACCESS',data:'DATA',home:'HOME',puckouts:KO()+'S',shooting:'SHOOTING',turnovers:'TURNOVERS',momentum:'MOMENTUM',momstats:'TIME STATS'}[currentTab]||currentTab.toUpperCase();
   if(!t)return`<div class="mb-page-title">${suffix}</div>`;
   return`<div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;letter-spacing:2px;color:#FFFFFF;text-transform:uppercase;font-style:italic;white-space:nowrap;line-height:1">${t} <span style="color:#FFFFFF">${suffix}</span></div>`;
 }
@@ -3445,6 +3472,7 @@ async function _saveGameToDB(name,rows,uploadedAt){
     await FIRESTORE.doc(`${TEAM_CONFIG.configKey}_gamefiles/${_safeDocId(name)}`).set(data);
     const verify=await FIRESTORE.doc(`${TEAM_CONFIG.configKey}_gamefiles/${_safeDocId(name)}`).get();
     if(verify&&verify.exists){
+      if(JB_SHARE&&JB_SHARE.token)FIRESTORE.doc(`share_${JB_SHARE.token}/${_safeDocId(name)}`).set(data).catch(()=>{});
       _showUploadBanner(name,'✓ Saved ('+rawKb+'KB → '+compKb+'KB) — coaches can now see this.','#50D080');
       return {ok:true};
     } else {
@@ -3462,12 +3490,13 @@ async function _saveGameToDB(name,rows,uploadedAt){
 function _deleteGameFromDB(name){
   if(!FIRESTORE)return;
   FIRESTORE.doc(`${TEAM_CONFIG.configKey}_gamefiles/${_safeDocId(name)}`).delete().catch(()=>{});
+  if(JB_SHARE&&JB_SHARE.token)FIRESTORE.doc(`share_${JB_SHARE.token}/${_safeDocId(name)}`).delete().catch(()=>{});
 }
 
-async function _loadGamesFromDB(){
+async function _loadGamesFromDB(coll){
   if(!FIRESTORE){showEmpty();return;}
   let dbDocs=[];
-  try{const snap=await FIRESTORE.collection(`${TEAM_CONFIG.configKey}_gamefiles`).get();dbDocs=snap.docs||[];}catch(e){}
+  try{const snap=await FIRESTORE.collection(coll||`${TEAM_CONFIG.configKey}_gamefiles`).get();dbDocs=snap.docs||[];}catch(e){}
   if(!dbDocs.length){showEmpty();return;}
   try{
     const loaded=[];
@@ -3501,6 +3530,84 @@ async function _loadGamesFromDB(){
 
 /* ── FIREBASE AUTH ───────────────────────────────────────────────────────── */
 window._aoIsAdmin=false;
+
+/* ── LOGIN MODES: sign in · create account · forgot password ── */
+let LX_MODE='signin';
+function lxMode(m){
+  LX_MODE=m;
+  const $=id=>document.getElementById(id);
+  $('lx-err').textContent='';const msg=$('lx-msg');msg.style.display='none';msg.textContent='';
+  $('lx-title').textContent={signin:'Sign in',create:'Create your account',forgot:'Reset your password'}[m];
+  $('lx-pw-wrap').style.display=m==='forgot'?'none':'';
+  $('lx-pw2-wrap').style.display=m==='create'?'':'none';
+  $('lx-pw').setAttribute('autocomplete',m==='create'?'new-password':'current-password');
+  $('lx-pw').placeholder=m==='create'?'At least 8 characters':'Your password';
+  $('lx-primary').textContent={signin:'SIGN IN',create:'CREATE ACCOUNT',forgot:'SEND RESET LINK'}[m];
+  $('lx-primary').disabled=false;
+  $('lx-links-signin').style.display=m==='signin'?'':'none';
+  $('lx-links-back').style.display=m==='signin'?'none':'flex';
+  $('lx-google-wrap').style.display=m==='forgot'?'none':'';
+  if(m==='forgot'&&!$('lx-email').value)$('lx-email').focus();
+}
+function lxPrimary(){if(LX_MODE==='create')doCreateAccount();else if(LX_MODE==='forgot')doResetPassword();else doLogin();}
+function _lxMsg(t){const m=document.getElementById('lx-msg');m.textContent=t;m.style.display='block';}
+function _lxActionSettings(){return {url:location.origin+location.pathname};}
+async function doResetPassword(){
+  const email=document.getElementById('lx-email').value.trim();
+  const err=document.getElementById('lx-err');err.textContent='';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Enter the email address you sign in with';return;}
+  const btn=document.getElementById('lx-primary');btn.disabled=true;
+  try{
+    try{await AUTH.sendPasswordResetEmail(email,_lxActionSettings());}
+    catch(e){if(e.code==='auth/unauthorized-continue-uri'||e.code==='auth/invalid-continue-uri')await AUTH.sendPasswordResetEmail(email);else throw e;}
+  }catch(e){
+    btn.disabled=false;
+    if(e.code==='auth/invalid-email'){err.textContent='Please enter a valid email address';return;}
+    if(e.code==='auth/too-many-requests'){err.textContent='Too many attempts — please try again later';return;}
+    // any other error: fall through to the neutral message (don't reveal whether an account exists)
+  }
+  btn.disabled=false;
+  _lxMsg(`If there's an account for ${email}, a link to set a new password is on its way. Check your junk folder too. If you normally use the Google button, keep using that instead.`);
+}
+async function doCreateAccount(){
+  const email=document.getElementById('lx-email').value.trim();
+  const pw=document.getElementById('lx-pw').value,pw2=document.getElementById('lx-pw2').value;
+  const err=document.getElementById('lx-err');err.textContent='';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Enter the email address your coach added';return;}
+  if(pw.length<8){err.textContent='Use at least 8 characters for your password';return;}
+  if(pw!==pw2){err.textContent="The two passwords don't match";return;}
+  const btn=document.getElementById('lx-primary');btn.disabled=true;
+  try{
+    const cred=await AUTH.createUserWithEmailAndPassword(email,pw);
+    try{await cred.user.sendEmailVerification(_lxActionSettings());}
+    catch(e){try{await cred.user.sendEmailVerification();}catch(e2){}}
+    // onAuthStateChanged takes it from here (shows the verify-your-email screen)
+  }catch(e){
+    btn.disabled=false;
+    if(e.code==='auth/email-already-in-use')err.textContent='There is already an account for this email. Sign in, or use "Forgot password?" to set a new one.';
+    else if(e.code==='auth/weak-password')err.textContent='Please choose a stronger password';
+    else if(e.code==='auth/invalid-email')err.textContent='Please enter a valid email address';
+    else if(e.code==='auth/operation-not-allowed'||e.code==='auth/admin-restricted-operation')err.textContent='Creating accounts is switched off. Ask your admin to add you.';
+    else err.textContent='Could not create the account. Please try again.';
+  }
+}
+function _jbNeedsVerify(user){
+  return !!user&&!user.emailVerified&&(user.providerData||[]).some(p=>p&&p.providerId==='password');
+}
+async function jbResendVerify(){
+  const u=AUTH.currentUser;if(!u)return;
+  try{await u.sendEmailVerification(_lxActionSettings());}catch(e){try{await u.sendEmailVerification();}catch(e2){}}
+  const n=document.getElementById('ao-verify-note');if(n)n.textContent='Sent again. It can take a minute, so check your junk folder too.';
+}
+async function jbCheckVerified(){
+  const u=AUTH.currentUser;if(!u){location.reload();return;}
+  try{await u.reload();await u.getIdToken(true);}catch(e){}
+  if(!AUTH.currentUser.emailVerified){
+    const n=document.getElementById('ao-verify-note');if(n)n.textContent="Not verified yet. Tap the link in the email first, then come back here.";
+    return;
+  }
+  location.reload();
+}
 
 async function doLogin(){
   const email=document.getElementById('lx-email').value.trim();
@@ -3566,6 +3673,7 @@ function doLogout(){
 }
 
 function _lxShowLogin(){
+  try{lxMode('signin');}catch(e){}
   const ov=document.getElementById('auth-overlay');
   if(ov){ov.style.display='';ov.classList.remove('ao-fade');}
   const loading=document.getElementById('ao-loading');
@@ -3943,7 +4051,8 @@ function _jbEmailId(e){return String(e||'').trim().toLowerCase();}
 async function _jbLoadAccess(user,isSuper,name){
   const access={};
   if(isSuper){TEAMS.forEach(t=>access[t.configKey]='admin');return access;}
-  const email=_jbEmailId(user.email);
+  // Invites can only be claimed once the email address is verified (Google accounts always are)
+  const email=user.emailVerified?_jbEmailId(user.email):'';
   await Promise.all(TEAMS.map(async t=>{
     const memRef=FIRESTORE.doc(`${t.configKey}_members/${user.uid}`);
     let mem=null;
@@ -3993,19 +4102,118 @@ function jbSwitchTeam(key){
   try{localStorage.setItem('jb_team',key);}catch(e){}
   location.reload();
 }
-function _jbShowNoAccess(email){
+function _jbShowNoAccess(email,needsVerify){
   const ov=document.getElementById('auth-overlay');if(ov){ov.style.display='';ov.classList.remove('ao-fade');}
   ['ao-loading','ao-login'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
   const w=document.getElementById('auth-noaccess-wrap');
   let card=document.getElementById('ao-noaccess');
   if(!card){card=document.createElement('div');card.id='ao-noaccess';card.className='auth-card';ov.appendChild(card);}
   card.style.display='';
+  if(needsVerify){
+    card.innerHTML=`<div class="auth-logo" style="font-size:22px;margin-bottom:6px">JB ANALYSIS</div>
+    <div class="auth-sport" style="margin-bottom:18px">VERIFY YOUR EMAIL</div>
+    <p style="font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;color:rgba(255,255,255,.75);margin-bottom:8px">We've sent a link to <b>${_jbEsc(email)}</b>. Tap it to confirm this is your email address.</p>
+    <p style="font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;color:rgba(255,255,255,.55);margin-bottom:6px">Then come back here and tap <b>I've verified</b>. Your coach's invite will be picked up straight away.</p>
+    <p id="ao-verify-note" style="font-family:'Inter',sans-serif;font-size:12px;line-height:1.5;color:#7FD3A0;min-height:18px;margin-bottom:14px"></p>
+    <button class="auth-btn" onclick="jbCheckVerified()">I'VE VERIFIED</button>
+    <button class="auth-btn-google" style="margin-top:10px;justify-content:center" onclick="jbResendVerify()">RESEND EMAIL</button>
+    <div class="auth-links" style="justify-content:center;margin-top:12px"><a href="#" onclick="doLogout();return false">Sign out</a></div>`;
+    return;
+  }
   card.innerHTML=`<div class="auth-logo" style="font-size:22px;margin-bottom:6px">JB ANALYSIS</div>
     <div class="auth-sport" style="margin-bottom:18px">ALMOST THERE</div>
     <p style="font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;color:rgba(255,255,255,.75);margin-bottom:8px">You're signed in as <b>${_jbEsc(email)}</b>, but you haven't been added to a team yet.</p>
     <p style="font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;color:rgba(255,255,255,.55);margin-bottom:20px">Ask your coach to add this email address, then tap <b>Check again</b>.</p>
     <button class="auth-btn" onclick="location.reload()">CHECK AGAIN</button>
     <button class="auth-btn-google" style="margin-top:10px;justify-content:center" onclick="doLogout()">SIGN OUT</button>`;
+}
+
+/* ── SHARE LINK: view-only, no login, can be switched off ─────────────────
+   A copy of the team's games lives in share_<secret>/… (rules: readable only by
+   whoever knows the secret; writable only by the overall admin). */
+let JB_SHARE=null;          // {token,createdAt} for the current team (admin only)
+let JB_VIEW_MODE=false;
+const JB_VIEW_TOKEN=(()=>{try{return (new URLSearchParams(location.search).get('view')||'').replace(/[^A-Za-z0-9]/g,'');}catch(e){return '';}})();
+function _jbShareUrl(t){return location.origin+location.pathname+'?view='+t;}
+function _jbNewToken(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';const a=new Uint32Array(24);crypto.getRandomValues(a);return [...a].map(n=>c[n%c.length]).join('');}
+async function _jbLoadShare(){
+  JB_SHARE=null;if(!jbIsSuper())return;
+  try{const s=await FIRESTORE.doc(`${TEAM_CONFIG.configKey}/share`).get();if(s.exists&&s.data().token)JB_SHARE=s.data();}catch(e){}
+}
+async function _jbWriteShareMeta(token){
+  await FIRESTORE.doc(`share_${token}/_meta`).set({teamKey:TEAM_CONFIG.configKey,name:TEAM_CONFIG.name,
+    playerTabs:JB_SETTINGS.playerTabs||JB_DEFAULT_PLAYER_TABS,teamColors:{home:_savedColors.home||null,opp:_savedColors.opp||null},updatedAt:new Date().toISOString()});
+}
+async function _jbCopyGamesToShare(token){
+  const src=await FIRESTORE.collection(`${TEAM_CONFIG.configKey}_gamefiles`).get();
+  const dst=await FIRESTORE.collection(`share_${token}`).get().catch(()=>({docs:[]}));
+  const keep=new Set(src.docs.map(d=>d.id));
+  await Promise.all(src.docs.map(d=>FIRESTORE.doc(`share_${token}/${d.id}`).set(d.data())));
+  await Promise.all(dst.docs.filter(d=>d.id!=='_meta'&&!keep.has(d.id)).map(d=>FIRESTORE.doc(`share_${token}/${d.id}`).delete()));
+  return src.docs.length;
+}
+async function jbCreateShare(){
+  const token=_jbNewToken();
+  try{
+    const n=await _jbCopyGamesToShare(token);
+    await _jbWriteShareMeta(token);
+    await FIRESTORE.doc(`${TEAM_CONFIG.configKey}/share`).set({token,createdAt:new Date().toISOString(),createdBy:LX_SESSION.email});
+    JB_SHARE={token};lxToast(`Link created with ${n} game${n===1?'':'s'}`,'ok');renderUsersTab();
+  }catch(e){lxToast('Could not create link: '+(e.code||e.message),'err');}
+}
+async function jbRefreshShare(){
+  if(!JB_SHARE)return;
+  try{const n=await _jbCopyGamesToShare(JB_SHARE.token);await _jbWriteShareMeta(JB_SHARE.token);lxToast(`Link updated (${n} games)`,'ok');}
+  catch(e){lxToast('Could not update: '+(e.code||e.message),'err');}
+}
+async function jbStopShare(){
+  if(!JB_SHARE)return;
+  if(!confirm('Turn off this link? Anyone who has it will no longer be able to open it.'))return;
+  const t=JB_SHARE.token;
+  try{
+    const dst=await FIRESTORE.collection(`share_${t}`).get();
+    await Promise.all(dst.docs.map(d=>FIRESTORE.doc(`share_${t}/${d.id}`).delete()));
+    await FIRESTORE.doc(`${TEAM_CONFIG.configKey}/share`).delete();
+    JB_SHARE=null;lxToast('Link turned off','ok');renderUsersTab();
+  }catch(e){lxToast('Could not turn off: '+(e.code||e.message),'err');}
+}
+async function jbCopyShare(){
+  const url=_jbShareUrl(JB_SHARE.token);
+  try{await navigator.clipboard.writeText(url);lxToast('Link copied — paste it into WhatsApp','ok');}
+  catch(e){const i=document.getElementById('ac-share-url');if(i){i.select();}lxToast('Select the link and copy it','ok');}
+}
+// Public, view-only start-up (no login)
+async function _jbStartViewMode(){
+  const ov=document.getElementById('auth-overlay');
+  let meta=null;
+  try{const m=await FIRESTORE.doc(`share_${JB_VIEW_TOKEN}/_meta`).get();if(m.exists)meta=m.data();}catch(e){}
+  if(!meta||!TEAMS.find(t=>t.configKey===meta.teamKey)){
+    ['ao-loading','ao-login'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+    let card=document.getElementById('ao-noaccess');
+    if(!card){card=document.createElement('div');card.id='ao-noaccess';card.className='auth-card';ov.appendChild(card);}
+    card.style.display='';
+    card.innerHTML=`<div class="auth-logo" style="font-size:22px;margin-bottom:6px">JB ANALYSIS</div>
+      <div class="auth-sport" style="margin-bottom:18px">LINK NOT ACTIVE</div>
+      <p style="font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;color:rgba(255,255,255,.75)">This link has been turned off or isn't complete. Ask whoever sent it for a new one.</p>`;
+    return;
+  }
+  JB_VIEW_MODE=true;
+  const t=TEAMS.find(x=>x.configKey===meta.teamKey);
+  Object.assign(TEAM_CONFIG,t);currentSport=t.sport;DASHBOARD_LABEL=t.name.toUpperCase();
+  const de=document.documentElement;de.style.setProperty('--accent',t.primaryColor);de.style.setProperty('--accent-rgb',t.primaryColorRgb);de.style.setProperty('--sb-accent-dim','rgba('+t.primaryColorRgb+',0.10)');
+  document.title='JB Analysis · '+t.name;
+  const sbClub=document.getElementById('sb-club-name');if(sbClub){sbClub.textContent=t.name.toUpperCase();sbClub.style.display='';}
+  _savedColors={home:(meta.teamColors||{}).home||undefined,opp:(meta.teamColors||{}).opp||undefined};
+  JB_ACCESS={[t.configKey]:'player'};JB_ROLE='player';
+  JB_SETTINGS={playerTabs:Array.isArray(meta.playerTabs)?meta.playerTabs:JB_DEFAULT_PLAYER_TABS.slice(),features:{}};
+  LX_SESSION=null;
+  _lxSetAdminUI(false);
+  const badge=document.getElementById('sb-role-badge');if(badge){badge.textContent='VIEW ONLY';badge.style.color='#888';}
+  const so=document.getElementById('sb-signout-btn');if(so)so.style.display='none';
+  const pick=document.getElementById('sb-team-pick');if(pick)pick.style.display='none';
+  if(ov){ov.classList.add('ao-fade');setTimeout(()=>{ov.style.display='none';},400);}
+  await _loadGamesFromDB(`share_${JB_VIEW_TOKEN}`);
+  setTab('home');
 }
 
 /* ── ACCESS TAB (coaches: their team's players · overall admin: everything) ── */
@@ -4051,6 +4259,17 @@ async function renderUsersTab(){
     ${_jbInvites.length?`<div class="ac-card"><h3>Pending (${_jbInvites.length})</h3><table class="ac-tbl"><tbody>${invRows}</tbody></table></div>`:''}`;
 
   if(sup){
+    await _jbLoadShare();
+    html+=JB_SHARE?`<div class="ac-card ac-share-on"><h3>Link for anyone (no login) · <span style="color:#1a7f45">ON</span></h3>
+      <p class="ac-muted" style="margin-bottom:10px">Anyone with this link can view ${_jbEsc(TEAM_CONFIG.name)} without signing in. They see the same tabs as players (below). New games you upload are added automatically.</p>
+      <div class="ac-addrow"><input id="ac-share-url" class="ac-inp" readonly value="${_jbShareUrl(JB_SHARE.token)}" onclick="this.select()">
+        <button class="ac-btn ac-primary" onclick="jbCopyShare()">Copy link</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="ac-btn" onclick="jbRefreshShare()">Re-sync games</button>
+        <button class="ac-btn ac-danger" onclick="jbStopShare()">Turn off link</button></div>
+    </div>`:`<div class="ac-card"><h3>Link for anyone (no login)</h3>
+      <p class="ac-muted" style="margin-bottom:10px">Create a view-only link for ${_jbEsc(TEAM_CONFIG.name)} you can drop into a WhatsApp group. No sign-in needed. You can turn it off at any time.</p>
+      <button class="ac-btn ac-primary" onclick="jbCreateShare()">Create link</button></div>`;
     const tabs=JB_SETTINGS.playerTabs||JB_DEFAULT_PLAYER_TABS;
     html+=`<div class="ac-card"><h3>What players can see</h3>
       <p class="ac-muted" style="margin-bottom:10px">Applies to players on ${_jbEsc(TEAM_CONFIG.name)} only. Coaches always see every tab.</p>
@@ -4130,7 +4349,7 @@ async function jbSetBlocked(uid,block){
 async function jbSavePlayerTabs(){
   const tabs=[...document.querySelectorAll('.ac-checks input:checked')].map(i=>i.value);
   JB_SETTINGS.playerTabs=tabs;
-  try{await FIRESTORE.doc(`${TEAM_CONFIG.configKey}/settings`).set({playerTabs:tabs},{merge:true});lxToast('Saved','ok');}catch(e){lxToast('Could not save','err');}
+  try{await FIRESTORE.doc(`${TEAM_CONFIG.configKey}/settings`).set({playerTabs:tabs},{merge:true});if(JB_SHARE)await _jbWriteShareMeta(JB_SHARE.token).catch(()=>{});lxToast('Saved','ok');}catch(e){lxToast('Could not save','err');}
 }
 
 /* ── INIT ────────────────────────────────────────────────────────────────── */
@@ -4147,6 +4366,7 @@ async function lxInit(){
     return;
   }
 
+  if(JB_VIEW_TOKEN){_jbStartViewMode();return;}
   AUTH.onAuthStateChanged(async(user)=>{
     if(user){
       try{
@@ -4175,13 +4395,14 @@ async function lxInit(){
         LX_SESSION={uid:user.uid,email:user.email,name,type:superAdmin?'admin':'member'};
         JB_ACCESS=await _jbLoadAccess(user,superAdmin,name);
         const allowed=TEAMS.filter(t=>JB_ACCESS[t.configKey]).map(t=>t.configKey);
-        if(!allowed.length){_jbShowNoAccess(user.email);return;}
+        if(!allowed.length){_jbShowNoAccess(user.email,_jbNeedsVerify(user));return;}
         let cur=_jbStoredTeam();
         if(!allowed.includes(cur))cur=allowed[0];
         _selectTeam(cur);
         JB_ROLE=JB_ACCESS[cur];
         await _jbLoadTeamSettings();
         _lxSetAdminUI(superAdmin);
+        await _jbLoadShare();
         _jbBuildTeamPicker();
         const emailEl=document.getElementById('sb-user-email');
         if(emailEl)emailEl.textContent=user.email;
