@@ -15,7 +15,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@400;700;800;900&family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@400;700;800;900&family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ── THEME VARIABLES (overridden per variant) ──────────────────────────── */
 :root{
@@ -69,7 +69,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .sb-team-logo:hover .upload-hint{opacity:1}
 .sb-team-info{flex:1;min-width:0}
 .sb-team-name{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#111}
-.sb-team-score{font-family:'Roboto Mono',monospace;font-weight:600;font-size:11px;color:rgba(0,0,0,.45);margin-top:1px;display:none}
+.sb-team-score{font-family:'Inter',sans-serif;font-weight:600;font-size:11px;color:rgba(0,0,0,.45);margin-top:1px;display:none}
 /* COLOUR PICKER SWATCH */
 .sb-color-swatch{width:22px;height:22px;border-radius:4px;flex-shrink:0;cursor:pointer;border:2px solid rgba(0,0,0,.2);padding:0;position:relative;overflow:hidden;transition:border-color .2s}
 .sb-color-swatch:hover{border-color:rgba(0,0,0,.5)}
@@ -190,7 +190,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 /* SHOT TABLE */
 .shot-tbl{width:100%;border-collapse:collapse;font-family:'Barlow Condensed',sans-serif;font-size:14px}
 .shot-tbl th{font-size:12px;letter-spacing:1px;color:#7A90B0;text-transform:uppercase;padding:5px 5px;border-bottom:1px solid rgba(100,130,200,.14);text-align:center}
-.shot-tbl td{padding:5px 5px;text-align:center;font-weight:700;color:#B0C4DC;border-bottom:1px solid rgba(100,130,200,.05);font-family:'Roboto Mono',monospace;font-size:14px}
+.shot-tbl td{padding:5px 5px;text-align:center;font-weight:700;color:#B0C4DC;border-bottom:1px solid rgba(100,130,200,.05);font-family:'Inter',sans-serif;font-size:14px}
 .shot-tbl td.row-lbl{text-align:left;color:#A0B8D0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px}
 .shot-tbl tr.score-row td{color:#2ECC71}
 .shot-tbl tr.score-row td.row-lbl{color:#2ECC71}
@@ -199,13 +199,13 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .f-step{text-align:center;flex:1}
 .f-val{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;line-height:1;color:#B0C4DC}
 .f-lbl{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;color:#8CA4C4;text-transform:uppercase;margin-top:2px}
-.f-pct{font-family:'Roboto Mono',monospace;font-size:11px;color:#D4A820;margin-top:1px}
+.f-pct{font-family:'Inter',sans-serif;font-size:11px;color:#D4A820;margin-top:1px}
 .f-arr{color:#3A5070;font-size:14px;padding:0 2px;flex-shrink:0}
 .f-arr-wrap{display:flex;flex-direction:column;align-items:center;flex-shrink:0;padding:0 2px}
 /* TURNOVER TYPE */
 .to-types{display:flex;justify-content:space-around;padding:5px 4px 7px;flex-wrap:wrap;gap:3px}
 .to-type{text-align:center;min-width:28px}
-.to-type-v{font-family:'Roboto Mono',monospace;font-weight:600;font-size:15px;color:#B0C4DC}
+.to-type-v{font-family:'Inter',sans-serif;font-weight:600;font-size:15px;color:#B0C4DC}
 .to-type-l{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.5px;color:#7A90B0;text-transform:uppercase;margin-top:1px;line-height:1.3}
 /* EMPTY */
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;text-align:center;padding:40px 20px}
@@ -332,7 +332,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 /* PRINT HEADER (visible only when printing) */
 .print-hdr{display:none;align-items:center;justify-content:space-between;padding:8px 16px 6px;border-bottom:1px solid rgba(100,130,200,.2);background:#080E20}
 .print-hdr-team{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;letter-spacing:2px}
-.print-hdr-score{font-family:'Roboto Mono',monospace;font-size:13px;color:#A0B8D0;text-align:center}
+.print-hdr-score{font-family:'Inter',sans-serif;font-size:13px;color:#A0B8D0;text-align:center}
 .print-hdr-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2.5px;color:#D4A820;text-align:center}
 /* PRINT STYLES */
 @media print{
@@ -394,7 +394,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .adm-user-row{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid rgba(100,130,200,.08)}
 .adm-user-row:last-child{border-bottom:none}
 .adm-user-name{flex:1;font-size:13px;color:#C0D0E8;font-family:'Barlow',sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.adm-user-pin{font-family:'Roboto Mono',monospace;font-size:10px;color:#4A6080;background:#080E20;padding:2px 5px;border-radius:3px;flex-shrink:0}
+.adm-user-pin{font-family:'Inter',sans-serif;font-size:10px;color:#4A6080;background:#080E20;padding:2px 5px;border-radius:3px;flex-shrink:0}
 .adm-row{display:flex;gap:6px;margin-bottom:10px;align-items:center}
 .adm-inp{background:#080E20;border:1px solid rgba(100,130,200,.2);border-radius:5px;color:#E2E8F5;font-family:'Barlow',sans-serif;font-size:13px;padding:7px 9px;flex:1;outline:none;min-width:0}
 .adm-inp:focus{border-color:#D4A820}
@@ -407,7 +407,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .adm-log-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(100,130,200,.07);gap:8px}
 .adm-log-row:last-child{border-bottom:none}
 .adm-log-name{color:#A0B8D0;font-family:'Barlow',sans-serif;font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.adm-log-time{color:#3A5070;font-family:'Roboto Mono',monospace;font-size:10px;flex-shrink:0}
+.adm-log-time{color:#3A5070;font-family:'Inter',sans-serif;font-size:10px;flex-shrink:0}
 .adm-confirm{background:rgba(220,50,50,.15);border:1px solid rgba(220,50,50,.3);border-radius:5px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
 .adm-confirm span{color:#E07070;font-size:12px;font-family:'Barlow',sans-serif;flex:1}
 .adm-empty{color:#3A5070;font-size:12px;text-align:center;padding:16px 0;font-family:'Barlow',sans-serif}
@@ -1136,6 +1136,104 @@ html[data-theme="light"] .mb-title-block .mb-page-title,html[data-theme="light"]
 /* Match Summary sheets: same idea on the white header */
 .ms-sheet .ms-title,.lt .ms-sheet .ms-title{color:#0d1330!important;padding-left:46px}
 .ms-sheet .ms-title::before{background:var(--tc,var(--accent))!important;right:auto;width:9px;left:12px;top:-2px;bottom:-2px;transform:skewX(-14deg);transform-origin:50% 50%;border-radius:2px}
+
+/* v19: kickout columns compact on shorter desktop screens so the pitch keeps its size */
+@media(min-width:769px) and (max-height:950px){
+  #panel-puckouts .donut-pair{padding-top:4px;padding-bottom:0}
+  #panel-puckouts .donut-pair canvas{width:84px!important;height:84px!important}
+  #panel-puckouts .d-lbl{font-size:10px;margin-top:2px}
+  #panel-puckouts .po-hdr{padding:4px 6px;margin-top:4px}
+  #panel-puckouts .po-hdr-val{font-size:20px}
+  #panel-puckouts .po-hdr-lbl{font-size:10px}
+  #panel-puckouts .pitch-wrap{margin-top:4px!important}
+  #panel-puckouts .zone-tbl td,#panel-puckouts .zone-tbl th{padding:2px 4px;font-size:13px}
+  #panel-puckouts .col-block>div:last-child{padding:3px 6px!important;gap:3px 8px!important}
+  #panel-puckouts .col-block>div:last-child span{font-size:11px!important}
+}
+
+@media(min-width:769px) and (max-width:1380px){.tb-lbl{display:none}.topbar{gap:10px}}
+
+/* v20: clearer numbers everywhere (Inter, even-width digits), slightly bigger */
+.cmp-l,.cmp-r,.cmp-poss-val,.po-hdr-val,.f-val,.to-type-v,.shot-tbl td:not(.row-lbl),.zone-tbl td:not(:first-child),.f-pct,.mb-gp-val,.ms-v,.ms-kt td.a,.ms-kt td.b{
+  font-family:'Inter',sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.cmp-l,.cmp-r{font-weight:700!important;font-size:19px!important}
+.cmp-poss-val{font-weight:800!important}
+.cmp-poss-val{font-weight:800;font-size:18px}
+.po-hdr-val{font-weight:800;font-size:26px}
+.f-val{font-weight:800;font-size:24px}
+.to-type-v{font-weight:700;font-size:17px}
+.shot-tbl td:not(.row-lbl){font-weight:600;font-size:16px}
+.zone-tbl td:not(:first-child){font-weight:600;font-size:15px}
+.f-pct{font-weight:700;font-size:14px;color:#E0B53A;margin-top:3px;letter-spacing:0}
+html[data-theme="light"] .f-pct{color:#A87A00}
+.f-arr{font-size:16px}
+.mb-gp-val{font-weight:700}
+
+.cmp-bip{font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.3px;color:#8FA3C7}
+html[data-theme="light"] .cmp-bip{color:#5B6687}
+/* turnover type strip: bigger, clearer */
+.to-types{padding:8px 6px 10px;gap:6px}
+.to-type{min-width:40px}
+.to-type-v{font-weight:800!important;font-size:22px!important;line-height:1.1}
+.to-type-l{font-family:'Inter',sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.3px;color:#9FB0D0;margin-top:3px}
+html[data-theme="light"] .to-type-l{color:#4A5577}
+
+.to-types{flex-wrap:nowrap!important;align-items:flex-start}
+.to-type{flex:1 1 0;min-width:0}
+.to-type-l{white-space:normal;word-break:normal}
+
+.cmp-m{font-family:'Inter',sans-serif!important;font-weight:600!important;font-size:11.5px!important;letter-spacing:.4px!important;color:#9FB0D0}
+html[data-theme="light"] .cmp-m{color:#4A5577!important}
+
+/* v23: numbers in Space Grotesk (same family as the lineout dashboard) - clear but not chunky */
+.cmp-l,.cmp-r,.cmp-poss-val,.po-hdr-val,.f-val,.to-type-v,.shot-tbl td:not(.row-lbl),.zone-tbl td:not(:first-child),.f-pct,.mb-gp-val,.ms-v,.ms-kt td.a,.ms-kt td.b,.cmp-bip{
+  font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.2px}
+.cmp-l,.cmp-r{font-weight:600!important;font-size:19px!important}
+.cmp-poss-val{font-weight:600!important}
+.po-hdr-val{font-weight:600}
+.f-val{font-weight:600;font-size:25px}
+.to-type-v{font-weight:600!important}
+.shot-tbl td:not(.row-lbl),.zone-tbl td:not(:first-child){font-weight:500;font-size:16px}
+.f-pct{font-weight:600;font-size:14px}
+.cmp-bip{font-weight:600!important}
+.mb-gp-val{font-weight:600}
+
+/* v25: balance numbers vs labels in the team stats tables */
+.cmp-l,.cmp-r{font-size:17px!important}
+.cmp-m{font-size:12.5px!important;letter-spacing:.5px!important}
+.cmp-bip{font-size:17px!important}
+.cmp-poss-val{font-size:17px!important}
+
+/* v26 banner: crest + team name at the outer edges, goals/points/2-pointers beside the central score */
+.mb-team,.mb-team.right{justify-content:flex-start;gap:14px}
+.mb-team .mb-info{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;min-width:0}
+.mb-team.right .mb-info{flex-direction:row-reverse}
+.mb-team .mb-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:left}
+.mb-team.right .mb-name{text-align:right}
+.mb-team .mb-gp{margin-top:0;flex-shrink:0}
+.mb-center{padding:0 22px}
+
+/* v27: banner names never cut off; admin pages styled + readable in both modes */
+.mb-name{font-size:30px}
+.mb-team .mb-info{gap:12px}
+.mb-team .mb-name{flex:0 1 auto;overflow:visible;text-overflow:clip}
+.mb-gp{gap:14px!important}
+.mb-center{padding:0 16px}
+.mb-title-block .mb-page-title,.mb-title-block>div{font-size:20px!important;letter-spacing:1.5px!important}
+@media(max-width:1380px){.mb-name{font-size:26px}.mb-gp{gap:10px!important}.mb-logo{width:50px;height:50px}.mb-title-block .mb-page-title,.mb-title-block>div{font-size:17px!important}.mb-gaa{font-size:30px}}
+#panel-data,#panel-users{background:#F2F4F8!important;color:#1a2030}
+.adm-section{background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,30,60,.05);font-family:'Inter',sans-serif}
+.adm-sec-hdr{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:#0d1330;margin-bottom:10px}
+.dbx-row{display:flex;gap:12px;align-items:flex-start}
+.dbx-field{display:flex;flex-direction:column;gap:4px}
+.dbx-field label{font-size:11px;font-weight:600;letter-spacing:.4px;color:#4A5577;text-transform:uppercase}
+.dbx-input{border:1px solid #d6dbe4;border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:#111;box-sizing:border-box}
+.dbx-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.15)}
+.dbx-hint{font-size:11px;color:#8A93A6}
+.dbx-btn{border:1px solid #d6dbe4;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;color:#1a2030;white-space:nowrap}
+.dbx-btn:hover{background:#f3f5f9}
+.dbx-btn.primary{background:#0d1330;border-color:#0d1330;color:#fff}
+.dbx-btn.primary:hover{background:#1B3570}
 </style>
 </head>
 <body>
@@ -1707,6 +1805,13 @@ function getShotVal(row){
   const k=Object.keys(row).find(k=>k.toLowerCase().includes('shot outcome')||k.toLowerCase().includes('shot result')||(k.toLowerCase().includes('shot')&&k.toLowerCase().includes('outcome')));
   return k?row[k]:'';
 }
+function _jbAllGameTeams(){
+  const key=games.length+':'+games.map(g=>g.name).join('|');
+  if(window._jbAGT&&window._jbAGT.key===key)return window._jbAGT.list;
+  const set=new Set();
+  games.forEach(g=>{try{detectAllTeams(g.rows).forEach(t=>set.add(t));}catch(e){}});
+  window._jbAGT={key,list:[...set]};return window._jbAGT.list;
+}
 function parsePuckoutNew(row){
   const ko=(row['03. Kickouts']||'').trim();
   const seq=(row['09. Start Sequence']||'').trim();
@@ -1716,8 +1821,14 @@ function parsePuckoutNew(row){
   const kl=ko.toLowerCase();
   const aol=ao.toLowerCase();
   // Build full real team name list: combine teams[] with actual opposition names
-  const allKnownTeams=[...new Set([...teams,...oppositionTeamNames])].filter(t=>t&&t!=='Opposition');
-  const findWinner=(str,suf)=>allKnownTeams.find(t=>str.includes(t+(suf||'')))||null;
+  // every team in every loaded game (not just the selected one), longest names first
+  const allKnownTeams=[...new Set([...teams,...oppositionTeamNames,..._jbAllGameTeams()])].filter(t=>t&&t!=='Opposition').sort((a,b)=>b.length-a.length);
+  const findWinner=(str,suf)=>{
+    const t=allKnownTeams.find(t=>str.includes(t+(suf||'')));if(t)return t;
+    // unknown name: read it straight from the label, e.g. "Roscommon Won Clean"
+    const m=str.match(new RegExp('([A-Za-z\'.\\- ]+?)'+(suf||' Won').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+    return m?m[1].split(',').pop().trim():null;
+  };
   let winOutcome='Unknown',winner='';
   if(kl.includes('won clean')){
     winOutcome='Won Clean';winner=findWinner(ko,' Won Clean')||puckoutTeam;
@@ -1940,6 +2051,12 @@ function computeStats(rows,team){
     teamNames=[team];
     opp=teams.find(t=>t!==team)||'';
   }
+  // These rows may be from a game that isn't the one selected (e.g. Trends): if the selected
+  // opponent doesn't appear in them, use whoever this team actually played in these rows.
+  if(team!=='Opposition'&&opp&&!rows.some(r=>(r.Row||'').startsWith(opp+' '))){
+    const own=detectAllTeams(rows).filter(t=>!teamNames.includes(t)&&t!=='Opposition');
+    if(own.length)opp=own[0];
+  }
   // Row helpers: match any of the teamNames or the single opp
   const ft=suf=>rows.filter(r=>teamNames.some(tn=>r.Row===tn+suf));
   // fo: if opp is the synthetic 'Opposition' label, match against all real opposition team names
@@ -2057,7 +2174,7 @@ function drawDonut(ctx,cx,cy,r,pct,color,bg){
     ctx.beginPath();ctx.arc(cx,cy,r,s,s+tau*(Math.min(pct,100)/100));
     ctx.strokeStyle=color;ctx.lineWidth=r*0.28;ctx.stroke();
   }
-  ctx.fillStyle=isLightTheme()?'#1A2030':'#E2E8F5';ctx.font=`bold ${Math.round(r*0.54)}px 'Barlow Condensed'`;
+  ctx.fillStyle=isLightTheme()?'#1A2030':'#E2E8F5';ctx.font=`600 ${Math.round(r*0.48)}px 'Space Grotesk'`;
   ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText(pct+'%',cx,cy);
 }
@@ -2644,13 +2761,13 @@ function renderMomentum(){
     <canvas id="mom-cf" style="width:100%;display:block;margin-bottom:4px"></canvas>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:6px 12px 10px;border-top:1px solid ${themeVal('rgba(100,130,200,.1)','rgba(0,0,0,.08)')};flex-shrink:0">
-    <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:${themeVal('#B0C4DC','#6B7280')};display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:14px;height:3px;background:${c0};border-radius:2px"></span>${teams[0]}</span>
-    <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:${themeVal('#B0C4DC','#6B7280')};display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:14px;height:3px;background:${c1};border-radius:2px"></span>${teams[1]}</span>
-    <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:${themeVal('#B0C4DC','#6B7280')};display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ECC71;flex-shrink:0"></span>Goal</span>
-    <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:${themeVal('#B0C4DC','#6B7280')};display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${themeVal('#FFFFFF','#374151')};flex-shrink:0"></span>Point</span>
-    ${currentSport==='football'?`<span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:${themeVal('#B0C4DC','#6B7280')};display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F97316;flex-shrink:0"></span>2-Point</span>`:''}
-    <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:${themeVal('#B0C4DC','#6B7280')};display:flex;align-items:center;gap:4px"><span style="font-size:12px;line-height:1;color:${themeVal('#8CA4C4','#9CA3AF')}">✕</span>Wide</span>
-    <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:${themeVal('#B0C4DC','#6B7280')};display:flex;align-items:center;gap:4px"><span style="font-size:10px;line-height:1;color:#D4A820">▲</span>Free Conceded</span>
+    <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:${themeVal('#C9D3E8','#2A3352')};display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:14px;height:3px;background:${c0};border-radius:2px"></span>${teams[0]}</span>
+    <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:${themeVal('#C9D3E8','#2A3352')};display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:14px;height:3px;background:${c1};border-radius:2px"></span>${teams[1]}</span>
+    <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:${themeVal('#C9D3E8','#2A3352')};display:flex;align-items:center;gap:4px;gap:6px">${_momLegendIcon('goal')}Goal</span>
+    <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:${themeVal('#C9D3E8','#2A3352')};display:flex;align-items:center;gap:4px;gap:6px">${_momLegendIcon('point')}Point</span>
+    ${currentSport==='football'?`<span style="font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:${themeVal('#C9D3E8','#2A3352')};display:flex;align-items:center;gap:4px;gap:6px">${_momLegendIcon('2pt')}2-Point</span>`:''}
+    <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:${themeVal('#C9D3E8','#2A3352')};display:flex;align-items:center;gap:4px;gap:6px">${_momLegendIcon('wide')}Wide</span>
+    <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:${themeVal('#C9D3E8','#2A3352')};display:flex;align-items:center;gap:4px;gap:6px">${_momLegendIcon('free')}Free Conceded</span>
   </div>`;
   injectPrintHeader('ph-momentum','MOMENTUM');
   function drawSection(id,tLo,tHi,ht){
@@ -2774,6 +2891,64 @@ function renderMomStats(){
     }
   },80);
 }
+/* Momentum markers: small waving flag (like the flag emoji, short pole), X for wides, whistle for frees */
+function _momFlag(ctx,cx,cy,fill){
+  ctx.save();
+  const x0=cx-7,y0=cy-8,w=16,h=11;
+  // short pole with a ball on top
+  ctx.strokeStyle='#8A93A6';ctx.lineWidth=1.6;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x0,y0-1);ctx.lineTo(x0,cy+8);ctx.stroke();
+  ctx.fillStyle='#B8C0CF';ctx.beginPath();ctx.arc(x0,y0-2,1.8,0,Math.PI*2);ctx.fill();
+  // wavy cloth
+  ctx.beginPath();
+  ctx.moveTo(x0,y0);
+  ctx.bezierCurveTo(x0+w*.35,y0-3,x0+w*.65,y0+3,x0+w,y0);
+  ctx.lineTo(x0+w,y0+h);
+  ctx.bezierCurveTo(x0+w*.65,y0+h+3,x0+w*.35,y0+h-3,x0,y0+h);
+  ctx.closePath();
+  const g=ctx.createLinearGradient(x0,y0,x0+w,y0+h);
+  g.addColorStop(0,fill);g.addColorStop(.5,_momShade(fill,.18));g.addColorStop(1,_momShade(fill,-.12));
+  ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;ctx.stroke();
+  ctx.restore();
+}
+function _momShade(hex,amt){
+  const n=parseInt(hex.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;
+  const f=v=>Math.max(0,Math.min(255,Math.round(amt>0?v+(255-v)*amt:v*(1+amt))));
+  return `rgb(${f(r)},${f(g)},${f(b)})`;
+}
+function _momX(ctx,x,y,col){
+  const r=5.5;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r);ctx.stroke();ctx.restore();
+}
+function _momWhistle(ctx,x,y,lt){
+  ctx.save();
+  const body=lt?'#9AA3B5':'#D5DBE6',edge=lt?'#2A3352':'#0d1330';
+  // mouthpiece
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(x-1,y-6,10,4.5,1.2):ctx.rect(x-1,y-6,10,4.5);
+  ctx.fillStyle=body;ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=1.1;ctx.stroke();
+  // round chamber
+  ctx.beginPath();ctx.arc(x-2,y+1,5.2,0,Math.PI*2);
+  const g=ctx.createRadialGradient(x-4,y-1,1,x-2,y+1,6);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,body);
+  ctx.fillStyle=g;ctx.fill();ctx.stroke();
+  // sound hole + ring
+  ctx.beginPath();ctx.arc(x-2,y+1,1.6,0,Math.PI*2);ctx.fillStyle=edge;ctx.fill();
+  ctx.beginPath();ctx.arc(x-8.2,y+4.2,1.8,0,Math.PI*2);ctx.lineWidth=1;ctx.stroke();
+  ctx.restore();
+}
+function _momLegendIcon(type){
+  const flags=momentumMarkerStyle==='flags',lt=isLightTheme();
+  const flag=c=>`<svg width="18" height="16" viewBox="0 0 18 16"><path d="M3 1.5V15.5" stroke="#8A93A6" stroke-width="1.6" stroke-linecap="round"/><circle cx="3" cy="1.4" r="1.4" fill="#B8C0CF"/><path d="M3 3c3-2 6 2 12 0v9c-6 2-9-2-12 0z" fill="${c}" stroke="rgba(0,0,0,.45)"/></svg>`;
+  const dot=(c,l)=>`<svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6" fill="${c}" stroke="${lt?'#0d1330':'rgba(0,0,0,.5)'}" stroke-width="1.5"/>${l?`<text x="7.5" y="10.4" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Space Grotesk,sans-serif">${l}</text>`:''}</svg>`;
+  const xs=c=>`<svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 2l9 9M11 2l-9 9" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  const whistle=`<svg width="20" height="15" viewBox="0 0 20 15"><rect x="9" y="2" width="10" height="4.5" rx="1.2" fill="${lt?'#9AA3B5':'#D5DBE6'}" stroke="${lt?'#2A3352':'#0d1330'}"/><circle cx="8" cy="9" r="5.2" fill="${lt?'#C5CBD8':'#E6EAF2'}" stroke="${lt?'#2A3352':'#0d1330'}"/><circle cx="8" cy="9" r="1.6" fill="${lt?'#2A3352':'#0d1330'}"/></svg>`;
+  if(type==='goal')return flags?flag('#22B45E'):dot('#22B45E','G');
+  if(type==='point')return flags?flag('#FFFFFF'):dot('#FFFFFF','');
+  if(type==='2pt')return flags?flag('#F97316'):dot('#F97316','2');
+  if(type==='wide')return flags?xs(lt?'#111827':'#F1F4FA'):xs(lt?'#7A849E':'#C9D3E8');
+  if(type==='free')return flags?whistle:`<svg width="14" height="13" viewBox="0 0 14 13"><path d="M7 1.5L13 11.5H1z" fill="#E0A800" stroke="${lt?'#7A5A00':'rgba(0,0,0,.5)'}"/></svg>`;
+  return '';
+}
 function drawMomentumChart(canvas,events,scoreLine,c0,c1,tMin,tMax,halfT,markerStyle){
   const dpr=window.devicePixelRatio||1;
   const w=canvas.offsetWidth||600;const h=canvas.offsetHeight||200;
@@ -2812,21 +2987,21 @@ function drawMomentumChart(canvas,events,scoreLine,c0,c1,tMin,tMax,halfT,markerS
     ctx.strokeStyle='rgba(212,168,32,.3)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
     ctx.beginPath();ctx.moveTo(xHalf,mt);ctx.lineTo(xHalf,mt+ch);ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle='rgba(212,168,32,.85)';ctx.font=`bold 10px 'Barlow Condensed'`;
+    ctx.fillStyle='rgba(196,143,0,.95)';ctx.font=`700 12px 'Inter'`;
     if(_marks.length>1){ctx.textAlign='left';ctx.fillText(m.label,xHalf+4,mt+11);}
     else{ctx.textAlign='center';ctx.fillText(m.label,xHalf,mt+ch+22);}
   });
   // Zero line
   ctx.strokeStyle=themeVal('rgba(255,255,255,.2)','rgba(0,0,0,.18)');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ml,y0);ctx.lineTo(ml+cw,y0);ctx.stroke();
   // Y-axis labels
-  ctx.fillStyle=themeVal('#5A7090','#9CA3AF');ctx.font=`bold 10px 'Barlow Condensed'`;ctx.textAlign='right';
+  ctx.fillStyle=themeVal('#8FA3C7','#4A5577');ctx.font=`500 12px 'Space Grotesk'`;ctx.textAlign='right';
   for(let d=-yRange;d<=yRange;d+=yStep){const y=yMap(d);if(y<mt+1||y>mt+ch-1)continue;ctx.fillText((d>0?'+':d===0?' ':'')+d,ml-5,y+4);}
   // X-axis labels
-  ctx.textAlign='center';ctx.fillStyle=themeVal('#5A7090','#9CA3AF');ctx.font=`bold 10px 'Barlow Condensed'`;
-  ctx.fillText(Math.round(tMin/60)+"'",xMap(tMin),mt+ch+20);
+  ctx.textAlign='center';ctx.fillStyle=themeVal('#B6C4DE','#2A3352');ctx.font=`500 13px 'Space Grotesk'`;
+  ctx.fillText(Math.round(tMin/60)+"'",xMap(tMin),mt+ch+22);
   for(let t=firstTick;t<=tMax;t+=tStep){
-    const lx=xMap(t);ctx.fillText(Math.round(t/60)+"'",lx,mt+ch+20);
-    if(t+tStep>tMax&&t<tMax)ctx.fillText(Math.round(tMax/60)+"'",xMap(tMax),mt+ch+20);
+    const lx=xMap(t);ctx.fillText(Math.round(t/60)+"'",lx,mt+ch+22);
+    if(t+tStep>tMax&&t<tMax)ctx.fillText(Math.round(tMax/60)+"'",xMap(tMax),mt+ch+22);
   }
   // Filled area under differential line
   if(scoreLine.length>1){
@@ -2855,61 +3030,48 @@ function drawMomentumChart(canvas,events,scoreLine,c0,c1,tMin,tMax,halfT,markerS
   const useFlags=(markerStyle==='flags');
   // Flag drawing helper — always upright, pole at base, rectangular flag above
   function drawFlag(cx,outerY,fillColor,label,labelColor){
-    const poleH=10;const flagY=outerY-poleH;const fw=16,fh=11;
+    const poleH=14;const flagY=outerY-poleH;const fw=22,fh=15;
     ctx.save();
-    ctx.strokeStyle='rgba(210,220,235,.85)';ctx.lineWidth=1.6;ctx.lineCap='round';
+    ctx.strokeStyle=themeVal('rgba(210,220,235,.9)','#4A5577');ctx.lineWidth=2;ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(cx,outerY);ctx.lineTo(cx,flagY+fh);ctx.stroke();
     ctx.beginPath();ctx.rect(cx,flagY,fw,fh);
     ctx.fillStyle=fillColor;ctx.fill();
-    ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=0.8;ctx.stroke();
-    if(label){ctx.fillStyle=labelColor||'#000';ctx.font=`900 7px 'Barlow Condensed'`;ctx.textAlign='center';ctx.fillText(label,cx+fw*0.5,flagY+fh*0.72);}
+    ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.2;ctx.stroke();
+    if(label){ctx.fillStyle=labelColor||'#000';ctx.font=`800 10px 'Inter'`;ctx.textAlign='center';ctx.fillText(label,cx+fw*0.5,flagY+fh*0.72);}
     ctx.restore();
   }
   events.forEach(e=>{
     const x=xMap(e.t);const sign=e.teamIdx===0?-1:1;
     const lane=getLane(e);
     const outerY=y0+sign*lane;
+    const lt=isLightTheme();
     if(useFlags){
-      if(e.type==='goal'){
-        drawFlag(x,outerY,'#2ECC71','G','rgba(0,0,0,.85)');
-      } else if(e.type==='point'){
-        const fc=e.is2pt?'#F97316':'#FFFFFF';const lbl=e.is2pt?'2':'';
-        drawFlag(x,outerY,fc,lbl,'#111');
-      } else if(e.type==='miss'&&e.outcome==='Wide'){
-        const r=4.5;ctx.strokeStyle='rgba(200,200,200,.75)';ctx.lineWidth=2;
-        ctx.beginPath();ctx.moveTo(x-r,outerY-r);ctx.lineTo(x+r,outerY+r);ctx.stroke();
-        ctx.beginPath();ctx.moveTo(x+r,outerY-r);ctx.lineTo(x-r,outerY+r);ctx.stroke();
-      } else if(e.type==='freeconceded'){
-        const r=4.5;ctx.beginPath();
-        ctx.moveTo(x,outerY-r);ctx.lineTo(x+r,outerY+r*0.6);ctx.lineTo(x-r,outerY+r*0.6);ctx.closePath();
-        ctx.fillStyle='rgba(212,168,32,.65)';ctx.fill();
-      }
+      if(e.type==='goal')_momFlag(ctx,x,outerY,'#22B45E');
+      else if(e.type==='point')_momFlag(ctx,x,outerY,e.is2pt?'#F97316':'#FFFFFF');
+      else if(e.type==='miss'&&e.outcome==='Wide')_momX(ctx,x,outerY,lt?'#111827':'#F1F4FA');
+      else if(e.type==='freeconceded')_momWhistle(ctx,x,outerY,lt);
     } else {
-      // DOT MODE — fixed lane position, no stacking
-      if(e.type==='goal'){
-        const r=7;ctx.beginPath();ctx.arc(x,outerY,r,0,Math.PI*2);
-        ctx.fillStyle='#2ECC71';ctx.fill();ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1;ctx.stroke();
-        ctx.fillStyle='rgba(0,0,0,.8)';ctx.font=`900 7px 'Barlow Condensed'`;ctx.textAlign='center';
-        ctx.fillText('G',x,outerY+2.5);
-      } else if(e.type==='point'){
-        const r=e.is2pt?5:4;ctx.beginPath();ctx.arc(x,outerY,r,0,Math.PI*2);
-        ctx.fillStyle=e.is2pt?'#F97316':'#FFFFFF';ctx.fill();ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=0.8;ctx.stroke();
-        if(e.is2pt){ctx.fillStyle='#000';ctx.font=`bold 6px 'Barlow Condensed'`;ctx.textAlign='center';ctx.fillText('2',x,outerY+2.5);}
+      // DOT MODE: every scoring dot the same size; letter marks goals / 2-pointers
+      const R=6.5;
+      if(e.type==='goal'||e.type==='point'){
+        const fill=e.type==='goal'?'#22B45E':e.is2pt?'#F97316':'#FFFFFF';
+        ctx.beginPath();ctx.arc(x,outerY,R,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+        ctx.strokeStyle=lt?'#0d1330':(fill==='#FFFFFF'?'rgba(0,0,0,.6)':'rgba(255,255,255,.85)');ctx.lineWidth=lt?1.8:1.4;ctx.stroke();
+        const lbl=e.type==='goal'?'G':e.is2pt?'2':'';
+        if(lbl){ctx.fillStyle='#FFFFFF';ctx.font=`700 8.5px 'Space Grotesk'`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lbl,x,outerY+0.5);ctx.textBaseline='alphabetic';}
       } else if(e.type==='miss'&&e.outcome==='Wide'){
-        const r=4.5;ctx.strokeStyle='rgba(200,200,200,.75)';ctx.lineWidth=2;
-        ctx.beginPath();ctx.moveTo(x-r,outerY-r);ctx.lineTo(x+r,outerY+r);ctx.stroke();
-        ctx.beginPath();ctx.moveTo(x+r,outerY-r);ctx.lineTo(x-r,outerY+r);ctx.stroke();
+        _momX(ctx,x,outerY,lt?'#7A849E':'rgba(220,226,240,.85)');
       } else if(e.type==='freeconceded'){
-        const r=4.5;ctx.beginPath();
-        ctx.moveTo(x,outerY-r);ctx.lineTo(x+r,outerY+r*0.6);ctx.lineTo(x-r,outerY+r*0.6);ctx.closePath();
-        ctx.fillStyle='rgba(212,168,32,.65)';ctx.fill();
+        const r=6.5;ctx.beginPath();
+        ctx.moveTo(x,outerY-r);ctx.lineTo(x+r,outerY+r*0.7);ctx.lineTo(x-r,outerY+r*0.7);ctx.closePath();
+        ctx.fillStyle='#E0A800';ctx.fill();ctx.strokeStyle=lt?'#7A5A00':'rgba(0,0,0,.5)';ctx.lineWidth=1;ctx.stroke();
       }
     }
   });
   // Team labels
-  ctx.font=`bold 9px 'Barlow Condensed'`;ctx.textAlign='left';
-  ctx.fillStyle=hexAlpha(c0,0.65);ctx.fillText(teams[0]+' ahead',ml+4,mt+9);
-  ctx.fillStyle=hexAlpha(c1,0.65);ctx.fillText(teams[1]+' ahead',ml+4,mt+ch-5);
+  ctx.font=`600 11px 'Inter'`;ctx.textAlign='left';
+  ctx.fillStyle=hexAlpha(c0,0.85);ctx.fillText(teams[0]+' ahead',ml+4,mt+9);
+  ctx.fillStyle=hexAlpha(c1,0.85);ctx.fillText(teams[1]+' ahead',ml+4,mt+ch-5);
   // Border
   ctx.strokeStyle='rgba(100,130,200,.15)';ctx.lineWidth=1;
   ctx.strokeRect(ml,mt,cw,ch);
@@ -2965,8 +3127,8 @@ function renderTeamStats(){
           <div class="cmp-l" style="display:inline-block;font-size:18px">${fmtTime(s1.possSecs)}</div>
         </div>
         <div style="text-align:center;font-family:'Barlow Condensed',sans-serif;padding:0 6px">
-          <div style="font-size:11px;letter-spacing:1px;color:#6A80A8;text-transform:uppercase;font-weight:700;line-height:1;margin-bottom:2px">TOTAL BIP</div>
-          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;color:#B0C4DC;line-height:1">${fmtTime(s1.bipSecs)}</div>
+          <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.5px;color:#6A80A8;text-transform:uppercase;font-weight:600;line-height:1;margin-bottom:3px">TOTAL BIP</div>
+          <div class="cmp-bip" style="font-weight:700;font-size:19px;line-height:1">${fmtTime(s1.bipSecs)}</div>
         </div>
         <div style="text-align:left">
           <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px;color:${c2};text-transform:uppercase;font-weight:900;line-height:1;margin-bottom:2px">${teams[1]}</div>
@@ -3020,6 +3182,22 @@ function renderTeamStats(){
 }
 
 /* ── PUCKOUT RENDER ─────────────────────────────────────────────────────── */
+/* Shrink a column's pitch (keeping its shape) so the whole column - table and legend included - fits without scrolling */
+function _fitPitchCols(panel){
+  if(!panel||window.innerWidth<=768)return;
+  const R=2116/1360;
+  panel.querySelectorAll('.col-block').forEach(cb=>{
+    const pc=cb.querySelector('.pitch-single');if(!pc)return;
+    pc.style.width='';
+    const w=pc.offsetWidth;if(!w)return;
+    const h=w*R; // true pitch height (image may not have loaded yet)
+    const over=(cb.scrollHeight-pc.offsetHeight+h)-cb.clientHeight;
+    if(over<=0)return;
+    const nh=Math.max(h-over-6,h*0.4);
+    pc.style.width=Math.floor(nh/R)+'px';
+  });
+}
+window.addEventListener('resize',()=>{if(currentTab==='puckouts'){clearTimeout(window._poRT);window._poRT=setTimeout(renderPuckouts,150);}});
 function renderPuckouts(){
   const panel=document.getElementById('panel-puckouts');
   if(!teams.length){showEmpty();return;}
@@ -3105,6 +3283,7 @@ function renderPuckouts(){
   updateSidebarViewTeam();
 
   setTimeout(()=>{
+    _fitPitchCols(panel);
     HALVES.forEach(half=>{
       const rows=getHalfRows(allRows,half);
       const s=computeStats(rows,team);
@@ -3295,13 +3474,13 @@ function renderTurnovers(){
           <div class="d-lbl">SCORABLE<br>FREES CON</div>
         </div>
       </div>
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:1.5px;color:#FFFFFF;text-transform:uppercase;text-align:center;padding:4px 0;border-top:1px solid rgba(100,130,200,.1)">TURNOVER TYPE</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:1.5px;color:${themeVal('#FFFFFF','#0d1330')};text-transform:uppercase;text-align:center;padding:4px 0;border-top:1px solid rgba(100,130,200,.1)">TURNOVER TYPE</div>
       <div class="to-types">
         ${Object.entries(typeCounts).map(([t,v])=>`<div class="to-type"><div class="to-type-v">${v}</div><div class="to-type-l">${toLabel(t)}</div></div>`).join('')}
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px 8px;font-family:'Barlow Condensed',sans-serif;border-top:1px solid rgba(100,130,200,.1)">
-        <span style="color:#FFFFFF;font-weight:900;font-size:17px">${s.toLost} TURNOVERS</span>
-        <span style="color:#FFFFFF;font-weight:900;font-size:17px;text-align:right">${s.freeCon} FREES CON</span>
+        <span style="color:${themeVal('#FFFFFF','#0d1330')};font-weight:900;font-size:17px">${s.toLost} TURNOVERS</span>
+        <span style="color:${themeVal('#FFFFFF','#0d1330')};font-weight:900;font-size:17px;text-align:right">${s.freeCon} FREES CON</span>
       </div>
       <div style="display:flex;align-items:stretch;padding:3px 4px 2px;gap:0">
         <!-- TO zone sidebar (left) -->
@@ -3401,6 +3580,25 @@ function _navDividers(){
     if(k.style.display==='none')return;
     if(pending){pending.style.display='';pending=null;}
     seen=true;
+  });
+}
+function _navHoverInit(){
+  document.querySelectorAll('.nav-grp').forEach(g=>{
+    if(g._hov)return;g._hov=true;
+    const btn=g.querySelector('.nav-grp-btn');
+    g.addEventListener('mouseenter',()=>{
+      if(window.innerWidth<=768||!window.matchMedia('(hover:hover)').matches)return;
+      clearTimeout(g._ht);
+      if(g.classList.contains('open'))return;
+      // if another menu is already open, wait a moment so passing over this item doesn't steal it
+      const other=document.querySelector('.nav-grp.open');
+      clearTimeout(g._ot);g._ot=setTimeout(()=>{if(!g.classList.contains('open'))navGroup(btn);},other?260:60);
+    });
+    g.addEventListener('mouseleave',()=>{
+      if(window.innerWidth<=768)return;
+      clearTimeout(g._ot);
+      clearTimeout(g._ht);g._ht=setTimeout(()=>g.classList.remove('open'),320);
+    });
   });
 }
 function navGroup(btn,ev){
@@ -3741,7 +3939,7 @@ function _msDonut(canvas,pct,color){
   ctx.lineCap='butt';
   ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle=_msLight()?'#E4E8F0':'rgba(255,255,255,.16)';ctx.lineWidth=lw;ctx.stroke();
   if(pct>0){ctx.beginPath();ctx.arc(cx,cy,r,s,s+Math.PI*2*Math.min(pct,100)/100);ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.stroke();}
-  ctx.fillStyle=_msLight()?'#0d1330':'#FFFFFF';ctx.font=`900 ${Math.round(r*0.62)}px 'Barlow Condensed'`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=_msLight()?'#0d1330':'#FFFFFF';ctx.font=`600 ${Math.round(r*0.56)}px 'Space Grotesk'`;ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText(pct+'%',cx,cy+1);
 }
 function _msFitPitches(){
@@ -5552,7 +5750,7 @@ setTimeout(fixLayout,500);
     var f=window[n];if(typeof f!=='function')return;
     window[n]=function(){var r=f.apply(this,arguments);try{updateTopbar();}catch(e){}return r;};
   });
-  try{updateTopbar();_navGroupsSync();_applyThemeBtn();_jbBrand();}catch(e){}
+  try{updateTopbar();_navGroupsSync();_applyThemeBtn();_jbBrand();_navHoverInit();}catch(e){}
 }());
 </script>
 </body>
